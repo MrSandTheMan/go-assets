@@ -58,8 +58,9 @@
 
   /* hero: full-bleed photo, copy overlaid (Moshe Dec 1: show the whole view, not split) */
   .hero{background:var(--ink);color:#fff;padding:0;position:relative;min-height:78vh;display:flex;align-items:flex-end;overflow:hidden;}
-  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,32,.18) 0%,rgba(10,20,32,.42) 55%,rgba(10,20,32,.78) 100%);z-index:1;}
-  .hero .wrap{position:relative;z-index:2;display:block;padding-top:120px;padding-bottom:64px;}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,32,.32) 0%,rgba(10,20,32,.55) 50%,rgba(10,20,32,.82) 100%);z-index:1;}
+  .hero .wrap{position:relative;z-index:2;display:block;width:100%;padding-top:120px;padding-bottom:64px;}
+  .hero h1,.hero p.lede{text-shadow:0 2px 14px rgba(0,0,0,.6);}
   .hero .hero-head{max-width:660px;}
   .hero .hero-tail{max-width:660px;}
   .hero figure{position:absolute;inset:0;z-index:0;margin:0;border-radius:0;overflow:hidden;}
@@ -287,6 +288,16 @@
 
 <!-- HERO -->
 <section class="hero" id="top">
+  <figure>
+    <div class="hs-track">
+      <img src="images/gal-579-1.jpg" class="hs-slide on" alt="Front exterior of the finished A-frame at 579 Shore Rd">
+      <img src="images/hero-finished.jpg" class="hs-slide" alt="Twilight aerial of the finished A-frame at 579 Shore Rd">
+      <img src="images/proj-579.jpg" class="hs-slide" alt="Front exterior of the A-frame at 579 Shore Rd">
+      <img src="images/proj-rte17.jpg" class="hs-slide" alt="Exterior of the home at 1268 Old Route 17">
+      <img src="images/gal-736-6.jpg" class="hs-slide" alt="Backyard pool and pool house at 736 Harris Rd">
+      </div>
+    <figcaption>Exterior elevations from recent Corestone builds.</figcaption>
+  </figure>
   <div class="wrap">
     <div class="hero-head">
       <p class="eyebrow on-dark">Sullivan County · Orange County · Upstate NY</p>
@@ -300,16 +311,6 @@
       </div>
       <p class="proof"><b>$500K to $10M</b> build budgets &nbsp;·&nbsp; <b>8 to 20 months</b> start to finish &nbsp;·&nbsp; <b>Open-book</b> cost-plus pricing</p>
     </div>
-    <figure>
-      <div class="hs-track">
-        <img src="images/gal-579-1.jpg" class="hs-slide on" alt="Front exterior of the finished A-frame at 579 Shore Rd">
-        <img src="images/hero-finished.jpg" class="hs-slide" alt="Twilight aerial of the finished A-frame at 579 Shore Rd">
-        <img src="images/proj-579.jpg" class="hs-slide" alt="Front exterior of the A-frame at 579 Shore Rd">
-        <img src="images/proj-rte17.jpg" class="hs-slide" alt="Exterior of the home at 1268 Old Route 17">
-        <img src="images/gal-736-6.jpg" class="hs-slide" alt="Backyard pool and pool house at 736 Harris Rd">
-      </div>
-      <figcaption>Exterior elevations from recent Corestone builds.</figcaption>
-    </figure>
   </div>
 </section>
 
