@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Google tag (gtag.js) - GA4: G-CRSFFRXWJ0 + G-10Y59ECPDC (carried over from the Webflow site) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CRSFFRXWJ0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CRSFFRXWJ0');
+  gtag('config', 'G-10Y59ECPDC');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Corestone Developers | Luxury Home Builders, Sullivan & Orange County NY</title>
 <meta name="description" content="Luxury custom home builder in Sullivan County and Orange County NY. Custom home builds, development, and commercial projects with open-book pricing.">
@@ -47,24 +56,33 @@
   nav.main a.btn, nav.main a.btn:hover{color:#0d2222;}
   .projects .p-body a.btn, .projects .p-body a.btn:hover{color:#0d2222;}
 
-  /* hero */
-  .hero{background:var(--ink);color:#fff;padding:0;}
-  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:72px;}
-  .hero .hero-head{grid-column:1;grid-row:1;}
-  .hero .hero-tail{grid-column:1;grid-row:2;}
-  .hero figure{grid-column:2;grid-row:1/3;align-self:center;}
+  /* hero: full-bleed photo, copy overlaid (Moshe Dec 1: show the whole view, not split) */
+  .hero{background:var(--ink);color:#fff;padding:0;position:relative;min-height:78vh;display:flex;align-items:flex-end;overflow:hidden;}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,32,.18) 0%,rgba(10,20,32,.42) 55%,rgba(10,20,32,.78) 100%);z-index:1;}
+  .hero .wrap{position:relative;z-index:2;display:block;padding-top:120px;padding-bottom:64px;}
+  .hero .hero-head{max-width:660px;}
+  .hero .hero-tail{max-width:660px;}
+  .hero figure{position:absolute;inset:0;z-index:0;margin:0;border-radius:0;overflow:hidden;}
   .hero h1{font-size:44px;margin-bottom:18px;}
   .hero h1 .t{color:var(--teal);}
   .hero p.lede{font-size:18.5px;color:#d9d9d9;max-width:34em;margin-bottom:30px;}
   .hero .ctas{display:flex;gap:14px;flex-wrap:wrap;}
   .hero .proof{margin-top:34px;font-size:14.5px;color:#9a9a9a;letter-spacing:.02em;}
   .hero .proof b{color:#fff;}
-  .hero figure{border-radius:4px;overflow:hidden;}
-  .hero figure img{width:100%;height:520px;object-fit:cover;display:block;}
-  .hero .hs-track{position:relative;height:520px;}
+  .hero figure img{width:100%;height:100%;object-fit:cover;display:block;}
+  .hero .hs-track{position:absolute;inset:0;height:100%;}
   .hero .hs-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;}
   .hero .hs-slide.on{opacity:1;}
-  .hero figcaption{font-size:13px;color:#9a9a9a;padding-top:10px;}
+  .hero figcaption{display:none;}
+  /* 579 video banner (below hero) */
+  .video-banner{background:var(--ink);color:#fff;padding:72px 0;}
+  .video-banner h2{font-size:38px;max-width:22em;margin-bottom:14px;}
+  .video-banner .video-sub{font-size:19px;color:#d9d9d9;max-width:44em;margin-bottom:32px;}
+  .video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden;}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .video-frame img.video-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(10,20,32,.72);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.85);pointer-events:none;}
+  .video-cap{margin-top:14px;font-size:14.5px;color:#9a9a9a;}
 
   /* offers */
   .offers{background:var(--paper);}
@@ -213,13 +231,13 @@
 
   @media (max-width: 900px){
     section{padding:58px 0;}
-    .hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:48px;display:flex;flex-direction:column;}
-    .hero .hero-head{order:1;}
-    .hero figure{order:2;margin-top:14px;}
-    .hero .hero-tail{order:3;}
+    .hero{min-height:72vh;}
+    .hero .wrap{display:block;padding-top:96px;padding-bottom:48px;}
     .hero h1{font-size:33px;}
-    .hero figure img{height:320px;}
-    .hero .hs-track{height:320px;}
+    .hero figure img{height:100%;}
+    .hero .hs-track{height:100%;}
+    .video-banner{padding:48px 0;}
+    .video-banner h2{font-size:28px;}
     .offer-grid,.inc-grid,.steps,.proj-grid,.res-grid{grid-template-columns:1fr;}
     .pricing{grid-template-columns:1fr;}
     .contact-grid{grid-template-columns:1fr;padding:26px;}
@@ -278,7 +296,7 @@
       <p class="lede">Corestone Developers designs and builds luxury custom homes across Sullivan County and Orange County. One team from the first sketch to the final walkthrough, with open-book pricing the whole way.</p>
       <div class="ctas">
         <a class="btn" href="lead-magnets/build-quiz.html">See what your budget builds</a>
-        <a class="btn ghost" href="#projects">View our projects</a>
+        <a class="btn ghost" href="projects.html">View our projects</a>
       </div>
       <p class="proof"><b>$500K to $10M</b> build budgets &nbsp;·&nbsp; <b>8 to 20 months</b> start to finish &nbsp;·&nbsp; <b>Open-book</b> cost-plus pricing</p>
     </div>
@@ -292,6 +310,21 @@
       </div>
       <figcaption>Exterior elevations from recent Corestone builds.</figcaption>
     </figure>
+  </div>
+</section>
+
+<!-- 579 VIDEO BANNER -->
+<section class="video-banner" id="579-video">
+  <div class="wrap">
+    <p class="eyebrow on-dark">579 Shore Rd · Sullivan County</p>
+    <h2>&ldquo;I didn't believe we would ever be sitting in this house&rdquo;</h2>
+    <p class="video-sub">Carli and Zach share how we helped them do what everyone else said was impossible.</p>
+    <div class="video-frame">
+      <img class="video-cover" src="images/579-love-story-cover.jpg" alt="Before and after: the 579 Shore Rd A-frame, from framing to finished home">
+      <span class="video-play" aria-hidden="true">&#9654;</span>
+      <!-- TODO (preview only): swap in the YouTube iframe when the video ID lands: <iframe src="https://www.youtube.com/embed/VIDEO_ID_579" title="579 Shore Rd: Carli and Zach's story" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe> -->
+    </div>
+    <p class="video-cap">&mdash; Carli Brinkman, homeowner at 579 Shore Rd</p>
   </div>
 </section>
 
@@ -581,15 +614,15 @@
       <div class="rev"><p class="stars">★★★★★</p><p>"it was a pleasure dealing with the entire team, they kept the timeline and budget."</p><p class="who">s retek · Google</p></div>
       <div class="rev"><p class="stars">★★★★★</p><p>"ON SCHEDULE, GREAT STAFF, UNDERSTANDS YOUR NEEDS, THEY GO THE EXTRA MILE FOR YOU. PLEASEN EXPERIANCE"</p><p class="who">Arye Silber · Google</p></div>
       <div class="rev"><p class="stars">★★★★★</p><p>"Great professional service to perfection"</p><p class="who">Solomon Rubin · Google</p></div>
-      <div class="rev"><p class="stars">★★★★★</p><p>Praises responsiveness, communication, speed (&quot;lightning speed&quot;) without sacrificing quality, craftsmanship and attention to detail; would hire again and recommends to friends/family.</p><p class="who">Zachary Brinkman · Google</p></div>
-      <div class="rev"><p class="stars">★★★★★</p><p>Dream lake-house A-frame on a tricky lakefront hillside built in record time during a record cold winter, on budget, with positive attitude; modern touches; people stop to admire the home.</p><p class="who">Carli Brinkman · Google</p></div>
-      <div class="rev"><p class="stars">★★★★★</p><p>Rebuild of their summer home was complicated with major challenges, handled smoothly and delivered ahead of schedule with perfect quality; praises Moishe Einhorn&#x27;s team and Gedalya; highly recommends.</p><p class="who">yisweber · Google</p></div>
-      <div class="rev"><p class="stars">★★★★★</p><p>Luxury-builder quality at fair pricing; precision, craftsmanship, no cut corners; responsive and accountable; strongest quality-to-cost ratio in high-end residential.</p><p class="who">Moshe Rosenberg · Google</p></div>
-      <div class="rev"><p class="stars">★★★★★</p><p>Major renovation; praises how Moshe handled surprises with ownership and integrity; project manager Ari&#x27;s responsiveness and communication; professional, respectful team; already recommended to friends.</p><p class="who">Lee Kind · Google</p></div>
-      <div class="rev"><p class="stars">★★★★★</p><p>Exceeded expectations with speed and efficiency in record time without sacrificing quality; courteous, respectful crew; &quot;best contractor I&#x27;ve ever worked with.&quot;</p><p class="who">Sruly Herskovits · Google</p></div>
-      <div class="rev"><p class="stars">★★★★★</p><p>Construction project upstate NY: smooth, professional, responsive, detail-oriented; high-quality work on schedule; went above and beyond; combines craftsmanship, reliability, outstanding service.</p><p class="who">Clymer Heldin · Google</p></div>
-      <div class="rev"><p class="stars">★★★★★</p><p>True 5-star service from beginning to end; available, dedicated, professional, quick; work done efficiently and meticulously with high regard to detail and quality; on top of work and deadlines.</p><p class="who">Sarah Fisch · Google</p></div>
-      <div class="rev"><p class="stars">★★★★★</p><p>Word meant something: timelines/commitments kept; care and respect for surrounding property and community; stood behind work day or night, took responsibility and came back to fix issues; exceptional responsiveness, accountability, commitment.</p><p class="who">sweaters in usa · Google</p></div>
+      <div class="rev"><p class="stars">★★★★★</p><p>"We couldn’t be happier with our experience working with this team. From day one, they were incredibly easy to work with - always responsive, communicative, and happy to answer every question we had throughout the entire process...."</p><button type="button" class="rev-more" data-review="zachary">Read full review</button><p class="who">Zachary Brinkman · Google</p></div>
+      <div class="rev"><p class="stars">★★★★★</p><p>"Corestone built us the most beautiful home - the home of our dreams!! We have envisioned a lake house A-frame for a decade - we truly didn&#x27;t think it would ever happen, but we brought our idea and tricky lakefront property on a hill to Corestone, and Moshe not only made it happen, but he made it happen in record time (over the course of a record-breaking cold winter!) and also on budget, always with a positive attitude and passion for the project...."</p><button type="button" class="rev-more" data-review="carli">Read full review</button><p class="who">Carli Brinkman · Google</p></div>
+      <div class="rev"><p class="stars">★★★★★</p><p>"We had an amazing experience working with &quot;Corstone Developers&quot; on the rebuild of our summer home. It was a very complicated project with major challenges, but they handled everything so smoothly and somehow they managed to deliver what seemed the impossible ahead of schedule!..."</p><button type="button" class="rev-more" data-review="yisweber">Read full review</button><p class="who">yisweber · Google</p></div>
+      <div class="rev"><p class="stars">★★★★★</p><p>"Moshe operates at a completely different level compared to most builders in the custom home market. The quality of his work is easily on par with top-tier luxury builders, yet his pricing remains extremely fair—even competitive with non-custom upscale contractors who deliver nowhere near the same level of detail or execution...."</p><button type="button" class="rev-more" data-review="moshe-rosenberg">Read full review</button><p class="who">Moshe Rosenberg · Google</p></div>
+      <div class="rev"><p class="stars">★★★★★</p><p>"If I could give Moshe and his team more than 5 stars, I would. We hired Moshe for a major renovation, and looking back, choosing him was one of the best decisions we made...."</p><button type="button" class="rev-more" data-review="lee-kind">Read full review</button><p class="who">Lee Kind · Google</p></div>
+      <div class="rev"><p class="stars">★★★★★</p><p>"Corestone Developers exceeded all expectations! Their team worked with incredible speed and efficiency, completing the job in record time without sacrificing an ounce of quality...."</p><button type="button" class="rev-more" data-review="sruly">Read full review</button><p class="who">Sruly Herskovits · Google</p></div>
+      <div class="rev"><p class="stars">★★★★★</p><p>"It was an amazing experience dealing with Corestone on a construction project upstate NY, and I can’t recommend them highly enough. From start to finish, the entire process was smooth, professional, and handled with care and precision...."</p><button type="button" class="rev-more" data-review="clymer">Read full review</button><p class="who">Clymer Heldin · Google</p></div>
+      <div class="rev"><p class="stars">★★★★★</p><p>"Corestone Developers have been nothing but a pleasure to work with. From beginning to end, with true 5 star service. They’ve been available all throughout, and truly dedicated, professional and quick...."</p><button type="button" class="rev-more" data-review="sarah-fisch">Read full review</button><p class="who">Sarah Fisch · Google</p></div>
+      <div class="rev"><p class="stars">★★★★★</p><p>"I cannot say enough good things about our experience working with this developer. From beginning to end, they were incredibly responsible, reliable, and professional...."</p><button type="button" class="rev-more" data-review="sweaters">Read full review</button><p class="who">sweaters in usa · Google</p></div>
       <div class="rev"><p class="stars">★★★★★</p><p>Left 5 stars with photos (no written review).</p><p class="who">Swan Lake Supermarket · Google</p></div>
     </div>
       </div>
@@ -720,8 +753,7 @@
         <p><b>Office:</b> 43 Sullivan Ave, Liberty, NY 12754</p>
         <p><b>WhatsApp:</b> <a href="https://wa.me/9294201008?text=Hi,%20I%20wanna%20inquire%20about%20my%20new%20construction%20project">Message us</a></p>
       </div>
-      <!-- Preview only: wire this form to the lead inbox + tracker before launch, same pattern as the Beatrice landing page. -->
-      <form onsubmit="event.preventDefault(); document.getElementById('formDone').hidden=false; this.reset();">
+      <form id="quoteForm" novalidate>
         <div class="row">
           <div><label for="f-name">Name</label><input id="f-name" type="text" required autocomplete="name"></div>
           <div><label for="f-phone">Phone</label><input id="f-phone" type="tel" required autocomplete="tel"></div>
@@ -731,12 +763,59 @@
         <label for="f-msg">About your project</label><textarea id="f-msg" rows="4" placeholder="Lot location, rough size, budget range, timeline..."></textarea>
         <button class="btn" type="submit">Request a quote</button>
         <p class="fine" id="formDone" hidden>Thanks, we have it. A real person replies to every request.</p>
+        <p class="fine" id="formErr" hidden style="color:#b3261e;"></p>
         <p class="fine">No spam, no obligation. Your details go to the Corestone team only.</p>
       </form>
     </div>
   </div>
 </section>
 
+<script>
+(function(){
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwtCeFk6SfEy_RjtaJu_yvu7anQRU8HyuJ0EDZ9bHRQt17kCcjWkb9MDc2NLeZpiyWQhg/exec';
+  var TOKEN = '08ee3b92e3a5ce90feabef7e339008119a7776c22e424f3d';
+  var form = document.getElementById('quoteForm');
+  var done = document.getElementById('formDone');
+  var err = document.getElementById('formErr');
+  var btn = form.querySelector('button[type="submit"]');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('f-name').value.trim();
+    var phone = document.getElementById('f-phone').value.trim();
+    var email = document.getElementById('f-email').value.trim();
+    var company = document.getElementById('f-company').value.trim();
+    var msg = document.getElementById('f-msg').value.trim();
+    if (!name || !phone || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      err.textContent = 'Please add your name, phone, and a valid email.';
+      err.hidden = false;
+      return;
+    }
+    err.hidden = true;
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain'},
+      body: JSON.stringify({token: TOKEN, type: 'quote', name: name, phone: phone, email: email, company: company, message: msg})
+    }).then(function(r){ return r.json(); }).then(function(d){
+      btn.textContent = 'Request a quote';
+      btn.disabled = false;
+      if (d && d.ok) {
+        done.hidden = false;
+        form.reset();
+      } else {
+        err.textContent = 'That did not go through. Check your connection and try again, or call 845-747-0244.';
+        err.hidden = false;
+      }
+    }).catch(function(){
+      btn.textContent = 'Request a quote';
+      btn.disabled = false;
+      err.textContent = 'That did not go through. Check your connection and try again, or call 845-747-0244.';
+      err.hidden = false;
+    });
+  });
+})();
+</script>
 <footer class="site">
   <div class="wrap">
     <div class="cols">
@@ -762,7 +841,6 @@
     </div>
     <div class="legal">
       <span>© 2026 Corestone Developers. All rights reserved.</span>
-      <span>Preview v3 build (Nov 5 updates), not yet live.</span>
     </div>
   </div>
 </footer>
@@ -797,7 +875,7 @@ document.querySelectorAll('.ss').forEach(function(box){
 </div>
 <script>
 (function(){
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzT6_-2harIBANSlYox_FgMnjkj3VeXt_p16IhQyoxPIVBGGo7-1j9JO_XezbO6dq9S/exec';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwtCeFk6SfEy_RjtaJu_yvu7anQRU8HyuJ0EDZ9bHRQt17kCcjWkb9MDc2NLeZpiyWQhg/exec';
   var TOKEN = '08ee3b92e3a5ce90feabef7e339008119a7776c22e424f3d';
   var KEY = 'corestone_lead_v1';
   var gate = document.getElementById('gate');
@@ -941,7 +1019,16 @@ document.querySelectorAll('.ss').forEach(function(box){
 (function(){
   var FULL = {
     mitra: {who: 'Mitra Reyhani Ghadim, homeowner', text: "Corestone Developers built my dream home in upstate NY, and I could not be happier. From the very first meeting, everything felt not only professional but also personal, they really cared about my vision. The owner of Corestone Moshe Einhorn, is a kind and genuine person. He is flexible, a real problem solver, and always kept on schedule while maintaining high quality work. He made himself available for questions both in person and remotely. His team was organized, reliable, and finished my three-bedroom home in three months, which was even a little ahead of schedule, which is incredible! I really appreciated was that Cornerstone is a very organized company and they also gave me access to an online system where we could track every step of the project. This allowed me to see daily updates including pictures and videos to see updates of the progress on the house. It put my mind at ease to have this level of transparency and it was exciting to see the updates at each step. Once the home was finished, Moshe took the time to follow up and confirm that everything was as expected. What I thought would be a stressful project turned into something smooth, exciting and fun. I would highly recommend Corestone Developers to anyone for their project. Thank you to Moshe and everyone at Corestone!"},
-    sara: {who: 'Sara D, homeowner', text: "This is a wonderful incredible company. 5 stars is not enough!! I am extremely impressed with Corestone Developers and especially with the owner, Moshe. This company built a home for us in a short time frame exactly as outlined in the initial agreement . From start to finish, the entire process was smooth, joyful, and beyond anything I could have imagined when building a home. The communication was outstanding. Moshe was quick to respond, always available to chat, and explained everything thoroughly including costs and detailed breakdowns. He has such a kind, helpful, and pleasant demeanor, and answered any questions. One of the things that really stood out was how organized the company is. Moshe gave us access to a virtual online software system where we could track every step of the project. This allowed us to see daily picture/ video updates of the progress, keep track of invoices, and clearly understand what payments were due and when. Having that level of transparency made the process stress-free and so exciting to see the updates. What truly makes this company special is Moshe himself. He is incredibly dedicated, thoughtful, and genuinely cares about his clients and the quality of his work. It is rare to find someone who combines professionalism, efficiency, and kindness so seamlessly. Corestone Developers turned what many people see as a complicated or stressful process into an enjoyable and seamless experience. I would recommend them highly to anyone. If you are looking for a builder who delivers on their promised timeline, communicates openly, and creates an experience that is as enjoyable as it is efficient, Corestone Developers and Moshe are the ones to trust. I am happy to discuss more about my great experience with Corestone at anytime. Thank you so much!"}
+    sara: {who: 'Sara D, homeowner', text: "This is a wonderful incredible company. 5 stars is not enough!! I am extremely impressed with Corestone Developers and especially with the owner, Moshe. This company built a home for us in a short time frame exactly as outlined in the initial agreement . From start to finish, the entire process was smooth, joyful, and beyond anything I could have imagined when building a home. The communication was outstanding. Moshe was quick to respond, always available to chat, and explained everything thoroughly including costs and detailed breakdowns. He has such a kind, helpful, and pleasant demeanor, and answered any questions. One of the things that really stood out was how organized the company is. Moshe gave us access to a virtual online software system where we could track every step of the project. This allowed us to see daily picture/ video updates of the progress, keep track of invoices, and clearly understand what payments were due and when. Having that level of transparency made the process stress-free and so exciting to see the updates. What truly makes this company special is Moshe himself. He is incredibly dedicated, thoughtful, and genuinely cares about his clients and the quality of his work. It is rare to find someone who combines professionalism, efficiency, and kindness so seamlessly. Corestone Developers turned what many people see as a complicated or stressful process into an enjoyable and seamless experience. I would recommend them highly to anyone. If you are looking for a builder who delivers on their promised timeline, communicates openly, and creates an experience that is as enjoyable as it is efficient, Corestone Developers and Moshe are the ones to trust. I am happy to discuss more about my great experience with Corestone at anytime. Thank you so much!"},
+    zachary: {who: 'Zachary Brinkman · Google', text: "We couldn’t be happier with our experience working with this team. From day one, they were incredibly easy to work with - always responsive, communicative, and happy to answer every question we had throughout the entire process. We never felt left in the dark, and their professionalism gave us complete confidence from start to finish. What impressed us most was how they consistently went above and beyond our expectations. They completed our project in what felt like lightning speed without ever compromising on quality. In fact, the craftsmanship and attention to detail exceeded anything we could have imagined. It’s rare to find a contractor who delivers both exceptional quality and incredible efficiency, but they did exactly that. If you’re looking for a contractor who genuinely cares about their clients, communicates every step of the way, and delivers outstanding results, we can’t recommend them highly enough. We would absolutely work with them again and wouldn’t hesitate to recommend them to friends and family."},
+    carli: {who: 'Carli Brinkman · Google', text: "Corestone built us the most beautiful home - the home of our dreams!! We have envisioned a lake house A-frame for a decade - we truly didn't think it would ever happen, but we brought our idea and tricky lakefront property on a hill to Corestone, and Moshe not only made it happen, but he made it happen in record time (over the course of a record-breaking cold winter!) and also on budget, always with a positive attitude and passion for the project. He was the one keeping us on schedule- not the opposite- reminding us what was due and when if we wanted to make sure we stayed on track. Their innovative, modern touches insured our home felt both cozy and \"ours\" while also modernized and luxurious. Everyone that drives by or rows by on the lake stops and admires our home- it's truly that stunning. We are so happy, it honestly makes us want to continue to find ways to work with Corestone bc it just shouldn't be this easy to build your dream home! Thank you Corestone!"},
+    yisweber: {who: 'yisweber · Google', text: "We had an amazing experience working with \"Corstone Developers\" on the rebuild of our summer home. It was a very complicated project with major challenges, but they handled everything so smoothly and somehow they managed to deliver what seemed the impossible ahead of schedule! And the quality of the work was done to perfection! Moishe Einhorn and his team where on top of every detail from start to finish and and Gedalya deserves a special shout-out! he's a real vibe! :) I'll definitely miss him! I highly recommend Corstone Developers!"},
+    'moshe-rosenberg': {who: 'Moshe Rosenberg · Google', text: "Moshe operates at a completely different level compared to most builders in the custom home market. The quality of his work is easily on par with top-tier luxury builders, yet his pricing remains extremely fair—even competitive with non-custom upscale contractors who deliver nowhere near the same level of detail or execution. What really stands out is the consistency and finish. Every aspect of the build reflects precision, craftsmanship, and a clear refusal to cut corners. The service level is rare in this industry—responsive, accountable, and fully committed from start to finish. In short: The quality-to-cost ratio is the strongest in the high-end residential space. Strongly recommended for anyone building a serious custom home where there is no room for compromise."},
+    'lee-kind': {who: 'Lee Kind · Google', text: "If I could give Moshe and his team more than 5 stars, I would. We hired Moshe for a major renovation, and looking back, choosing him was one of the best decisions we made. The finished product is beautiful, but what really sets Moshe apart isn’t just the quality of the work—it’s how he shows up when things don’t go exactly as planned. Every renovation has surprises. That’s just reality. What distinguishes an okay contractor from a truly great one is how they respond when those moments happen. Moshe never disappeared, never pointed fingers, and never looked for excuses. Instead, he was there, worked through every challenge with us, found solutions, and made sure things were done the right way. That level of ownership and integrity is incredibly rare. A huge part of that experience was also thanks to Ari, our project manager. Ari was incredibly responsive, proactive, and communicative from day one. No matter the question, concern, or last-minute issue, he was always available, kept us informed, and made sure nothing fell through the cracks. Having someone who communicates so consistently and genuinely cares about keeping the project moving made a tremendous difference and gave us real peace of mind throughout the renovation. The entire team was professional, respectful, hardworking, and took genuine pride in their work. Communication was outstanding across the board, and it always felt like they cared about our home as much as we did. They consistently went above and beyond, and it showed in both the process and the final result. The renovation itself turned out fantastic, but what I’ll remember most is the trust. I always felt like Moshe and his team had our best interests in mind, and that’s worth its weight in gold on a project of this size. I wouldn’t hesitate for a second to hire Moshe again for my next project, and I’ve already recommended him to several friends—and will continue to do so whenever someone asks for a contractor. That’s the highest compliment I can give. Thank you, Moshe, Ari, and the entire team. You transformed our house into a home, and we’re incredibly grateful for everything you did. We couldn’t be happier with the outcome."},
+    sruly: {who: 'Sruly Herskovits · Google', text: "Corestone Developers exceeded all expectations! Their team worked with incredible speed and efficiency, completing the job in record time without sacrificing an ounce of quality. The professionalism and teamwork were impressive - every member of the crew was courteous, respectful, and clearly took pride in their work. Hands down, the best contractor I've ever worked with!\""},
+    clymer: {who: 'Clymer Heldin · Google', text: "It was an amazing experience dealing with Corestone on a construction project upstate NY, and I can’t recommend them highly enough. From start to finish, the entire process was smooth, professional, and handled with care and precision. The team was incredibly responsive, detail-oriented, and always available to address any questions or concerns. They delivered high-quality work on schedule and went above and beyond to ensure everything turned out exactly as envisioned. It’s rare to find a company that combines craftsmanship, reliability, and outstanding service so seamlessly. Truly a 5-star experience."},
+    'sarah-fisch': {who: 'Sarah Fisch · Google', text: "Corestone Developers have been nothing but a pleasure to work with. From beginning to end, with true 5 star service. They’ve been available all throughout, and truly dedicated, professional and quick. All work was done efficiently, quickly and meticulously, with high regard to detail and quality. I highly reccomend using Corestone Developers for your next project or home. They were on top of their work and deadlines, and it’s been a true pleasure. Thank you Corestone, we are nothing but grateful."},
+    sweaters: {who: 'sweaters in usa · Google', text: "I cannot say enough good things about our experience working with this developer. From beginning to end, they were incredibly responsible, reliable, and professional. One of the things that impressed us most was that their word meant something. When they gave a timeline or made a commitment, they did everything possible to stay on target and follow through. Throughout the entire construction process, they showed tremendous care and respect for the surrounding property. They went out of their way to minimize any damage or disruption and were always mindful that they were working within an existing community—not simply on a construction site. What truly sets them apart, however, is how they stand behind their work. Day or night, whenever an issue came up, they were there. They never disappeared once the job was completed and never looked for excuses. If something needed attention, they took responsibility, came back, and made sure it was taken care of properly. Their level of responsiveness, accountability, and commitment to their work is truly exceptional. Building can be a stressful experience, but having a developer who is dependable, accessible, and genuinely cares makes all the difference. We had an outstanding experience and would recommend them without hesitation. They don't just build and walk away—they stand behind what they build."}
   };
   var modal = document.getElementById('revModal');
   if(!modal) return;
