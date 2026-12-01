@@ -221,6 +221,12 @@
       h += "<p>" + esc(c.gap.text) + "</p></div>";
     }
 
+    /* What a buyer sees in 30 seconds */
+    if (c.buyer_sees) {
+      h += '<div class="go-sect">' + esc(c.buyer_sees.heading) + "</div>";
+      h += '<div class="go-card"><p>' + esc(c.buyer_sees.text) + "</p></div>";
+    }
+
     /* What is working */
     if (c.works && c.works.length) {
       h += '<div class="go-sect">What is working</div><div class="go-cols">' +
@@ -245,7 +251,7 @@
     /* Five moves, in order */
     if (c.moves && c.moves.length) {
       h += '<div class="go-sect">Five moves, in order</div>';
-      h += '<div class="go-card"><p>Each move builds on the one before it. Do them in this order.</p></div>';
+      h += '<div class="go-card"><p>Do them in this order, starting with the gap that costs you the most.</p></div>';
       h += c.moves.map(function (m) {
         return '<div class="go-move"><h3><span class="go-num">' + esc(String(m.n)) + ".</span>" +
           esc(m.t) + "</h3><p>" + esc(m.d) + "</p>" +
