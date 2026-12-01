@@ -1,6 +1,6 @@
 // Anomalous Form Backend — receives form submissions from goanomalous.com
-// (5-scripts lead magnet, conversion estimator, LOVE Estate inquiry)
-// and emails each to team@goanomalous.com.
+// (5-scripts lead magnet, conversion estimator, LOVE Estate inquiry,
+// discovery call booking) and emails each to team@goanomalous.com.
 // Deploy as a web app: Execute as Me, Who has access: Anyone.
 // Pages post JSON with Content-Type text/plain.
 var TOKEN = '5b6c23719188da0d5dacbc295763ddae77166a87c022df41';
@@ -27,7 +27,7 @@ function doPost(e) {
         MailApp.sendEmail({
           to: d.email,
           subject: 'Your 5 scripts from Anomalous',
-          body: 'Hi ' + d.name + ',\n\nHere are your 5 script outlines, built from your answers. Film them in order, one a day.\n\n' + (d.outlines || '') + '\n\nWant the full system behind them? Book a diagnosis call: https://www.goanomalous.com/getstarted\n\n— Anomalous'
+          body: 'Hi ' + d.name + ',\n\nHere are your 5 script outlines, built from your answers. Film them in order, one a day.\n\n' + (d.outlines || '') + '\n\nWant the full system behind them? Book a discovery call: https://www.goanomalous.com/getstarted\n\n— Anomalous'
         });
       }
       return out({ ok: true });
@@ -51,6 +51,40 @@ function doPost(e) {
         + 'Dates: ' + (d.dates || 'not given') + '\n'
         + 'Occasion: ' + (d.occasion || 'not given') + '\n\n'
         + 'Message:\n' + (d.message || 'not given') + '\n';
+      MailApp.sendEmail({ to: TO, subject: subject, body: body });
+      return out({ ok: true });
+    }
+    if (type === 'booking') {
+      var subject = '[Anomalous Booking] ' + d.name + ' — ' + d.date + ' at ' + d.time + (d.email ? ' (' + d.email + ')' : '');
+      var body = 'New discovery call booking request from goanomalous.com.\n\n'
+        + 'Date: ' + d.date + '\n'
+        + 'Time: ' + d.time + '\n\n'
+        + 'Name: ' + d.name + '\n'
+        + 'Email: ' + d.email + '\n'
+        + 'Phone: ' + (d.phone || 'not given') + '\n'
+        + 'Wants most: ' + (d.want || 'not given') + '\n\n'
+        + 'Message:\n' + (d.message || 'not given') + '\n';
+      MailApp.sendEmail({ to: TO, subject: subject, body: body });
+      // Confirm to the visitor; the team confirms the slot by email.
+      if (d.email) {
+        MailApp.sendEmail({
+          to: d.email,
+          subject: 'Your discovery call request — ' + d.date + ' at ' + d.time,
+          body: 'Hi ' + d.name + ',\n\nWe got your request for a 30-minute discovery call on ' + d.date + ' at ' + d.time + '.\n\nWe will confirm the slot by email shortly. If that time does not work, reply to this email and we will find another.\n\n— Anomalous'
+        });
+      }
+      return out({ ok: true });
+    }
+    if (type === 'review') {
+      var subject = '[Anomalous Review] ' + d.stars + ' stars from ' + d.name + (d.business ? ' (' + d.business + ')' : '');
+      var body = 'New review from goanomalous.com/review.\n\n'
+        + 'Name: ' + d.name + '\n'
+        + 'Business: ' + (d.business || 'not given') + '\n'
+        + 'Email: ' + (d.email || 'not given') + '\n'
+        + 'Service: ' + (d.service || 'not given') + '\n'
+        + 'Rating: ' + d.stars + ' out of 5 stars\n'
+        + 'Share permission: ' + (d.share || 'not given') + '\n\n'
+        + 'Review:\n' + (d.review || 'not given') + '\n';
       MailApp.sendEmail({ to: TO, subject: subject, body: body });
       return out({ ok: true });
     }
