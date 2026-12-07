@@ -8,8 +8,11 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-CRSFFRXWJ0');
-  gtag('config', 'G-10Y59ECPDC');
+  // GA4 fires only on the live site. Preview copies on github.io stay silent so preview visits never pollute the numbers.
+  if (location.hostname === 'corestonedevelopers.com') {
+    gtag('config', 'G-CRSFFRXWJ0');
+    gtag('config', 'G-10Y59ECPDC');
+  }
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project Portfolio - Corestone Developers</title>
