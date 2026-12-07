@@ -8,8 +8,11 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-CRSFFRXWJ0');
-  gtag('config', 'G-10Y59ECPDC');
+  // GA4 fires only on the live site. Preview copies on github.io stay silent so preview visits never pollute the numbers.
+  if (location.hostname === 'corestonedevelopers.com') {
+    gtag('config', 'G-CRSFFRXWJ0');
+    gtag('config', 'G-10Y59ECPDC');
+  }
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Corestone Developers | Luxury Home Builders, Sullivan & Orange County NY</title>
@@ -317,10 +320,72 @@
     <h2>&ldquo;I didn't believe we would ever be sitting in this house&rdquo;</h2>
     <p class="video-sub">Carli and Zach share how we helped them do what everyone else said was impossible.</p>
     <div class="video-frame">
-      <iframe src="https://www.youtube.com/embed/Ttz2ye6RWV8" title="579 Shore Rd: Carli and Zach's story" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <iframe id="yt-579" src="https://www.youtube.com/embed/Ttz2ye6RWV8?enablejsapi=1" title="579 Shore Rd: Carli and Zach's story" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
     <p class="video-cap">&mdash; Carli Brinkman, homeowner at 579 Shore Rd</p>
   </div>
+<!-- YouTube video tracking: play / progress / complete fire as GA4 events -->
+<script>
+(function () {
+  var thresholds = [25, 50, 75, 90];
+  var fired = {};
+  var player = null;
+  var progressTimer = null;
+  function send(name, params) {
+    if (typeof gtag === 'function') { gtag('event', name, params); }
+  }
+  function baseParams(el) {
+    return { video_title: el ? el.getAttribute('title') || '' : '', video_provider: 'youtube', video_url: 'https://youtu.be/Ttz2ye6RWV8' };
+  }
+  function trackProgress(el) {
+    if (!player || typeof player.getCurrentTime !== 'function') return;
+    var dur = player.getDuration();
+    if (!dur) return;
+    var pct = (player.getCurrentTime() / dur) * 100;
+    thresholds.forEach(function (t) {
+      if (pct >= t && !fired['p' + t]) {
+        fired['p' + t] = true;
+        var p = baseParams(el);
+        p.video_percent = t;
+        p.video_current_time = Math.round(player.getCurrentTime());
+        p.video_duration = Math.round(dur);
+        send('video_progress', p);
+      }
+    });
+  }
+  function onState(e, el) {
+    var st = e.data;
+    if (st === YT.PlayerState.PLAYING) {
+      if (!fired.start) {
+        fired.start = true;
+        var s = baseParams(el);
+        if (player && player.getDuration) { s.video_duration = Math.round(player.getDuration()); }
+        send('video_start', s);
+      }
+      if (!progressTimer) { progressTimer = setInterval(function () { trackProgress(el); }, 1000); }
+    } else {
+      if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
+      trackProgress(el);
+      if (st === YT.PlayerState.ENDED && !fired.complete) {
+        fired.complete = true;
+        var c = baseParams(el);
+        if (player && player.getDuration) { c.video_duration = Math.round(player.getDuration()); }
+        send('video_complete', c);
+      }
+    }
+  }
+  function initPlayer() {
+    var el = document.getElementById('yt-579');
+    if (!el || typeof YT === 'undefined' || !YT.Player) return;
+    player = new YT.Player(el, { events: { onStateChange: function (e) { onState(e, el); } } });
+  }
+  window.onYouTubeIframeAPIReady = function () { initPlayer(); };
+  var tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+})();
+</script>
+
 </section>
 
 <!-- OFFERS -->
@@ -766,6 +831,30 @@
 </section>
 
 <script>
+/* Lead-source capture: stores the first tagged landing (UTMs, referrer, landing page)
+   in sessionStorage so the quote form can send it with the submission. Invisible. */
+(function(){
+  try {
+    var KEY = 'cs_attribution';
+    if (!window.sessionStorage) return;
+    var prev = null;
+    try { prev = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (prev && (prev.utm_source || prev.referrer)) return; /* first meaningful touch wins */
+    var q = new URLSearchParams(window.location.search);
+    var at = {
+      utm_source: q.get('utm_source') || '',
+      utm_medium: q.get('utm_medium') || '',
+      utm_campaign: q.get('utm_campaign') || '',
+      utm_term: q.get('utm_term') || '',
+      utm_content: q.get('utm_content') || '',
+      referrer: document.referrer || '',
+      landing_page: window.location.pathname || '/'
+    };
+    sessionStorage.setItem(KEY, JSON.stringify(at));
+  } catch (e) {}
+})();
+</script>
+<script>
 (function(){
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbySW5SNHy5_4HfVpb6ul8cKcY0xh38XSiTGusjCv3oRuDrjn78wbYy5qOfZXgnHfzja/exec';
   var TOKEN = '08ee3b92e3a5ce90feabef7e339008119a7776c22e424f3d';
@@ -788,10 +877,21 @@
     err.hidden = true;
     btn.textContent = 'Sending...';
     btn.disabled = true;
+    var at = {};
+    try { at = JSON.parse(sessionStorage.getItem('cs_attribution') || '{}'); } catch (e) {}
+    var q = new URLSearchParams(window.location.search); /* fallback if nothing was stored */
+    var payload = {token: TOKEN, type: 'quote', name: name, phone: phone, email: email, company: company, message: msg,
+      utm_source: at.utm_source || q.get('utm_source') || '',
+      utm_medium: at.utm_medium || q.get('utm_medium') || '',
+      utm_campaign: at.utm_campaign || q.get('utm_campaign') || '',
+      utm_term: at.utm_term || q.get('utm_term') || '',
+      utm_content: at.utm_content || q.get('utm_content') || '',
+      referrer: at.referrer || document.referrer || '',
+      landing_page: at.landing_page || window.location.pathname || '/'};
     fetch(ENDPOINT, {
       method: 'POST',
       headers: {'Content-Type': 'text/plain'},
-      body: JSON.stringify({token: TOKEN, type: 'quote', name: name, phone: phone, email: email, company: company, message: msg})
+      body: JSON.stringify(payload)
     }).then(function(r){ return r.json(); }).then(function(d){
       btn.textContent = 'Request a quote';
       btn.disabled = false;
