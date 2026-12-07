@@ -218,8 +218,10 @@
   form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
   form label{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:14px 0 6px;}
   form label .opt{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:500;}
-  form input,form textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:3px;font:inherit;font-size:15.5px;background:var(--paper);}
-  form input:focus,form textarea:focus{outline:2px solid var(--teal);border-color:transparent;}
+  form input,form select,form textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:3px;font:inherit;font-size:15.5px;background:var(--paper);}
+  form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--teal);border-color:transparent;}
+  form .check{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--soft);margin:14px 0 0;}
+  form .check input{width:auto;margin-top:3px;}
   form .btn{margin-top:20px;width:100%;}
   form .fine{font-size:13px;color:var(--muted);margin-top:12px;}
 
@@ -759,7 +761,13 @@
         </div>
         <label for="f-email">Email</label><input id="f-email" type="email" required autocomplete="email">
         <label for="f-company">Company <span class="opt">(optional)</span></label><input id="f-company" type="text" autocomplete="organization">
+        <div class="row">
+          <div><label for="f-ptype">Project type</label><select id="f-ptype" required><option value="">Choose one</option><option>New custom home</option><option>Renovation</option><option>Land only</option><option>Not sure yet</option></select></div>
+          <div><label for="f-loc">Build location</label><input id="f-loc" type="text" placeholder="Town / address" autocomplete="address-level2"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="f-noland"> No land yet</label>
         <label for="f-msg">About your project</label><textarea id="f-msg" rows="4" placeholder="Lot location, rough size, budget range, timeline..."></textarea>
+        <label class="check"><input type="checkbox" id="f-nosolicit" required> I am not soliciting services</label>
         <button class="btn" type="submit">Request a quote</button>
         <p class="fine" id="formDone" hidden>Thanks, we have it. A real person replies to every request.</p>
         <p class="fine" id="formErr" hidden style="color:#b3261e;"></p>
@@ -801,6 +809,12 @@
   var done = document.getElementById('formDone');
   var err = document.getElementById('formErr');
   var btn = form.querySelector('button[type="submit"]');
+  var locInput = document.getElementById('f-loc');
+  var nolandBox = document.getElementById('f-noland');
+  nolandBox.addEventListener('change', function(){
+    if (nolandBox.checked) { locInput.value = 'No land yet'; locInput.disabled = true; }
+    else { locInput.value = ''; locInput.disabled = false; }
+  });
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var name = document.getElementById('f-name').value.trim();
@@ -808,8 +822,17 @@
     var email = document.getElementById('f-email').value.trim();
     var company = document.getElementById('f-company').value.trim();
     var msg = document.getElementById('f-msg').value.trim();
+    var ptype = document.getElementById('f-ptype').value;
+    var loc = locInput.value.trim();
+    var noland = nolandBox.checked;
+    var nosolicit = document.getElementById('f-nosolicit').checked;
     if (!name || !phone || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       err.textContent = 'Please add your name, phone, and a valid email.';
+      err.hidden = false;
+      return;
+    }
+    if (!ptype || (!loc && !noland) || !nosolicit) {
+      err.textContent = 'Please choose a project type, add a build location (or tick No land yet), and confirm you are not soliciting services.';
       err.hidden = false;
       return;
     }
@@ -820,6 +843,7 @@
     try { at = JSON.parse(sessionStorage.getItem('cs_attribution') || '{}'); } catch (e) {}
     var q = new URLSearchParams(window.location.search); /* fallback if nothing was stored */
     var payload = {token: TOKEN, type: 'quote', name: name, phone: phone, email: email, company: company, message: msg,
+      project_type: ptype, build_location: noland ? 'No land yet' : loc, not_soliciting: nosolicit,
       utm_source: at.utm_source || q.get('utm_source') || '',
       utm_medium: at.utm_medium || q.get('utm_medium') || '',
       utm_campaign: at.utm_campaign || q.get('utm_campaign') || '',
@@ -837,6 +861,7 @@
       if (d && d.ok) {
         done.hidden = false;
         form.reset();
+        locInput.disabled = false;
         if (typeof gtag === 'function') { gtag('event', 'generate_lead'); }
       } else {
         err.textContent = 'That did not go through. Check your connection and try again, or call 845-747-0244.';
