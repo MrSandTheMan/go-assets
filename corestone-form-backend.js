@@ -6,15 +6,18 @@
 //
 // Spam filter (Dec 7, 2026): quote submissions carrying pitch language
 // (family office, partner, funding, capital) or the known spam phone
-// (631) 315-0295 are QUARANTINED, never emailed. They are saved as files in
-// a Drive folder ("Corestone Spam Review") for human review; nothing is
-// deleted, so a real lead caught by mistake just waits for review. The
-// sender still gets {ok:true}, the same response as a clean submit.
+// (631) 315-0295 are QUARANTINED, never emailed to the team. They are saved
+// as files in a Drive folder ("Corestone Spam Review") for human review, and
+// a notification email goes to marketing@ ONLY (never moshe@ or feishy@),
+// so the team knows something landed. Nothing is deleted, so a real lead
+// caught by mistake just waits for review. The sender still gets {ok:true},
+// the same response as a clean submit.
 var TOKEN = '08ee3b92e3a5ce90feabef7e339008119a7776c22e424f3d';
 var TO = 'marketing@corestonedevelopers.com, moshe@corestonedevelopers.com, feishy@corestonedevelopers.com';
 var SPAM_WORDS = ['family office', 'partner', 'funding', 'capital'];
 var SPAM_PHONE_DIGITS = '6313150295';
 var QUARANTINE_FOLDER = 'Corestone Spam Review';
+var QUARANTINE_NOTIFY = 'marketing@corestonedevelopers.com'; // quarantine notifications go here only, never to moshe@ or feishy@
 
 function sourceLabel(d) {
   if (d.utm_source) {
@@ -67,7 +70,7 @@ function quarantine(d, reason) {
   var stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm');
   var name = stamp + ' - ' + (d.name || 'unknown') + ' (' + (d.email || 'no email') + ').txt';
   var body = 'Quarantined quote submission (spam filter: ' + reason + ').\n'
-    + 'NOT emailed to marketing@, moshe@, or feishy@. Review here; nothing was deleted.\n\n'
+    + 'A notification was emailed to marketing@ only. Not emailed to moshe@ or feishy@. Review here; nothing was deleted.\n\n'
     + 'Name: ' + (d.name || '') + '\n'
     + 'Phone: ' + (d.phone || '') + '\n'
     + 'Email: ' + (d.email || '') + '\n'
@@ -79,6 +82,9 @@ function quarantine(d, reason) {
     + (d.utm_source ? 'UTM: ' + utmDetail(d) + '\n' : '')
     + '\nAbout the project:\n' + (d.message || '') + '\n\nRaw JSON:\n' + JSON.stringify(d) + '\n';
   folder.createFile(name, body, MimeType.PLAIN_TEXT);
+  MailApp.sendEmail({ to: QUARANTINE_NOTIFY,
+    subject: '[Corestone Quarantine] ' + (d.name || 'unknown') + (d.email ? ' (' + d.email + ')' : ''),
+    body: body + '\nFull file saved in Drive folder "' + QUARANTINE_FOLDER + '".\n' });
 }
 
 function doPost(e) {
