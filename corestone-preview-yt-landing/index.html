@@ -232,5 +232,40 @@
   </div>
 </footer>
 
+<script>
+/* Lead-source capture (same as homepage) + carry UTMs onto the quote links
+   so the tagged source survives the jump to the homepage form. Invisible. */
+(function(){
+  try {
+    var KEY = 'cs_attribution';
+    var q = new URLSearchParams(window.location.search);
+    if (window.sessionStorage) {
+      var prev = null;
+      try { prev = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+      var hasSignal = prev && (prev.utm_source || prev.referrer);
+      if (!hasSignal) {
+        var at = {
+          utm_source: q.get('utm_source') || '',
+          utm_medium: q.get('utm_medium') || '',
+          utm_campaign: q.get('utm_campaign') || '',
+          utm_term: q.get('utm_term') || '',
+          utm_content: q.get('utm_content') || '',
+          referrer: document.referrer || '',
+          landing_page: window.location.pathname || '/579'
+        };
+        sessionStorage.setItem(KEY, JSON.stringify(at));
+      }
+    }
+    /* forward UTMs on the quote links (covers a new-tab jump, where sessionStorage does not carry) */
+    if (q.toString()) {
+      var links = document.querySelectorAll('a.btn[href="https://corestonedevelopers.com/#contact"]');
+      for (var i = 0; i < links.length; i++) {
+        links[i].href = 'https://corestonedevelopers.com/?' + q.toString() + '#contact';
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+
 </body>
 </html>
