@@ -8,8 +8,11 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-CRSFFRXWJ0');
-  gtag('config', 'G-10Y59ECPDC');
+  // GA4 fires only on the live site. Preview copies on github.io stay silent so preview visits never pollute the numbers.
+  if (location.hostname === 'corestonedevelopers.com') {
+    gtag('config', 'G-CRSFFRXWJ0');
+    gtag('config', 'G-10Y59ECPDC');
+  }
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Watch the 579 Shore story | Corestone Developers</title>
@@ -135,7 +138,7 @@
     <h1>&ldquo;I didn't believe we would ever be <em>sitting in this house</em>&rdquo;</h1>
     <p class="lede">Carli and Zach share how we helped them do what everyone else said was impossible.</p>
     <div class="video-frame">
-      <iframe src="https://www.youtube.com/embed/Ttz2ye6RWV8" title="579 Shore Rd: Carli and Zach's story" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <iframe id="yt-579" src="https://www.youtube.com/embed/Ttz2ye6RWV8?enablejsapi=1" title="579 Shore Rd: Carli and Zach's story" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
     <p class="video-cap">&mdash; Carli Brinkman, homeowner at 579 Shore Rd</p>
 
@@ -144,6 +147,68 @@
       <a class="btn ghost" href="https://corestonedevelopers.com/projects.html">View full gallery</a>
     </div>
   </div>
+<!-- YouTube video tracking: play / progress / complete fire as GA4 events -->
+<script>
+(function () {
+  var thresholds = [25, 50, 75, 90];
+  var fired = {};
+  var player = null;
+  var progressTimer = null;
+  function send(name, params) {
+    if (typeof gtag === 'function') { gtag('event', name, params); }
+  }
+  function baseParams(el) {
+    return { video_title: el ? el.getAttribute('title') || '' : '', video_provider: 'youtube', video_url: 'https://youtu.be/Ttz2ye6RWV8' };
+  }
+  function trackProgress(el) {
+    if (!player || typeof player.getCurrentTime !== 'function') return;
+    var dur = player.getDuration();
+    if (!dur) return;
+    var pct = (player.getCurrentTime() / dur) * 100;
+    thresholds.forEach(function (t) {
+      if (pct >= t && !fired['p' + t]) {
+        fired['p' + t] = true;
+        var p = baseParams(el);
+        p.video_percent = t;
+        p.video_current_time = Math.round(player.getCurrentTime());
+        p.video_duration = Math.round(dur);
+        send('video_progress', p);
+      }
+    });
+  }
+  function onState(e, el) {
+    var st = e.data;
+    if (st === YT.PlayerState.PLAYING) {
+      if (!fired.start) {
+        fired.start = true;
+        var s = baseParams(el);
+        if (player && player.getDuration) { s.video_duration = Math.round(player.getDuration()); }
+        send('video_start', s);
+      }
+      if (!progressTimer) { progressTimer = setInterval(function () { trackProgress(el); }, 1000); }
+    } else {
+      if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
+      trackProgress(el);
+      if (st === YT.PlayerState.ENDED && !fired.complete) {
+        fired.complete = true;
+        var c = baseParams(el);
+        if (player && player.getDuration) { c.video_duration = Math.round(player.getDuration()); }
+        send('video_complete', c);
+      }
+    }
+  }
+  function initPlayer() {
+    var el = document.getElementById('yt-579');
+    if (!el || typeof YT === 'undefined' || !YT.Player) return;
+    player = new YT.Player(el, { events: { onStateChange: function (e) { onState(e, el); } } });
+  }
+  window.onYouTubeIframeAPIReady = function () { initPlayer(); };
+  var tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+})();
+</script>
+
 </section>
 
 <!-- TRUST STRIP -->
