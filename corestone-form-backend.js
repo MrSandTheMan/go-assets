@@ -6,6 +6,32 @@
 var TOKEN = '08ee3b92e3a5ce90feabef7e339008119a7776c22e424f3d';
 var TO = 'marketing@corestonedevelopers.com, moshe@corestonedevelopers.com, feishy@corestonedevelopers.com';
 
+function sourceLabel(d) {
+  if (d.utm_source) {
+    var s = d.utm_source;
+    if (d.utm_medium) s += ' / ' + d.utm_medium;
+    if (d.utm_campaign) s += ' (' + d.utm_campaign + ')';
+    return s;
+  }
+  if (d.referrer) {
+    var host = '';
+    try { host = d.referrer.split('/')[2] || d.referrer; } catch (e) { host = d.referrer; }
+    if (/google\.|bing\.com|duckduckgo\.com|yahoo\.com|baidu\.com|ecosia\.org/.test(host)) return 'Organic search (' + host + ')';
+    return 'Referral: ' + host;
+  }
+  return 'Direct';
+}
+
+function utmDetail(d) {
+  var parts = [];
+  if (d.utm_source) parts.push('source=' + d.utm_source);
+  if (d.utm_medium) parts.push('medium=' + d.utm_medium);
+  if (d.utm_campaign) parts.push('campaign=' + d.utm_campaign);
+  if (d.utm_term) parts.push('term=' + d.utm_term);
+  if (d.utm_content) parts.push('content=' + d.utm_content);
+  return parts.join(', ');
+}
+
 function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
@@ -19,7 +45,11 @@ function doPost(e) {
         + 'Name: ' + d.name + '\n'
         + 'Phone: ' + (d.phone || 'not given') + '\n'
         + 'Email: ' + d.email + '\n'
-        + 'Company: ' + (d.company || 'not given') + '\n\n'
+        + 'Company: ' + (d.company || 'not given') + '\n'
+        + 'Source: ' + sourceLabel(d) + '\n'
+        + (d.landing_page ? 'Landing page: ' + d.landing_page + '\n' : '')
+        + (d.utm_source ? 'UTM: ' + utmDetail(d) + '\n' : '')
+        + '\n'
         + 'About the project:\n' + (d.message || 'not given') + '\n';
       MailApp.sendEmail({ to: TO, subject: subject, body: body });
       return out({ ok: true });
