@@ -767,7 +767,7 @@
 
 <script>
 (function(){
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwtCeFk6SfEy_RjtaJu_yvu7anQRU8HyuJ0EDZ9bHRQt17kCcjWkb9MDc2NLeZpiyWQhg/exec';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbySW5SNHy5_4HfVpb6ul8cKcY0xh38XSiTGusjCv3oRuDrjn78wbYy5qOfZXgnHfzja/exec';
   var TOKEN = '08ee3b92e3a5ce90feabef7e339008119a7776c22e424f3d';
   var form = document.getElementById('quoteForm');
   var done = document.getElementById('formDone');
@@ -798,6 +798,7 @@
       if (d && d.ok) {
         done.hidden = false;
         form.reset();
+        if (typeof gtag === 'function') { gtag('event', 'generate_lead'); }
       } else {
         err.textContent = 'That did not go through. Check your connection and try again, or call 845-747-0244.';
         err.hidden = false;
@@ -870,7 +871,7 @@ document.querySelectorAll('.ss').forEach(function(box){
 </div>
 <script>
 (function(){
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwtCeFk6SfEy_RjtaJu_yvu7anQRU8HyuJ0EDZ9bHRQt17kCcjWkb9MDc2NLeZpiyWQhg/exec';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbySW5SNHy5_4HfVpb6ul8cKcY0xh38XSiTGusjCv3oRuDrjn78wbYy5qOfZXgnHfzja/exec';
   var TOKEN = '08ee3b92e3a5ce90feabef7e339008119a7776c22e424f3d';
   var KEY = 'corestone_lead_v1';
   var gate = document.getElementById('gate');
