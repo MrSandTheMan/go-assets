@@ -3,8 +3,18 @@
 // marketing@corestonedevelopers.com.
 // Deploy as a web app: Execute as Me, Who has access: Anyone.
 // Pages post JSON with Content-Type text/plain.
+//
+// Spam filter (Dec 7, 2026): quote submissions carrying pitch language
+// (family office, partner, funding, capital) or the known spam phone
+// (631) 315-0295 are QUARANTINED, never emailed. They are saved as files in
+// a Drive folder ("Corestone Spam Review") for human review; nothing is
+// deleted, so a real lead caught by mistake just waits for review. The
+// sender still gets {ok:true}, the same response as a clean submit.
 var TOKEN = '08ee3b92e3a5ce90feabef7e339008119a7776c22e424f3d';
 var TO = 'marketing@corestonedevelopers.com, moshe@corestonedevelopers.com, feishy@corestonedevelopers.com';
+var SPAM_WORDS = ['family office', 'partner', 'funding', 'capital'];
+var SPAM_PHONE_DIGITS = '6313150295';
+var QUARANTINE_FOLDER = 'Corestone Spam Review';
 
 function sourceLabel(d) {
   if (d.utm_source) {
@@ -32,6 +42,45 @@ function utmDetail(d) {
   return parts.join(', ');
 }
 
+function digitsOnly(s) {
+  return String(s || '').replace(/[^0-9]/g, '');
+}
+
+function isSpamQuote(d) {
+  // known spam phone, digits only; tolerates a +1 prefix
+  var ph = digitsOnly(d.phone);
+  if (ph && (ph === SPAM_PHONE_DIGITS || ph === '1' + SPAM_PHONE_DIGITS)) return 'phone ' + d.phone;
+  // pitch language anywhere in the submission text
+  var hay = [d.name, d.company, d.email, d.message, d.project_type, d.build_location].join(' ').toLowerCase();
+  for (var i = 0; i < SPAM_WORDS.length; i++) {
+    if (hay.indexOf(SPAM_WORDS[i]) !== -1) return 'pitch language: ' + SPAM_WORDS[i];
+  }
+  // the "I am not soliciting services" checkbox is a required gate on the
+  // form; a quote posted without it did not come through the form
+  if (d.not_soliciting !== true) return 'no not-soliciting confirmation';
+  return '';
+}
+
+function quarantine(d, reason) {
+  var folders = DriveApp.getFoldersByName(QUARANTINE_FOLDER);
+  var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(QUARANTINE_FOLDER);
+  var stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm');
+  var name = stamp + ' - ' + (d.name || 'unknown') + ' (' + (d.email || 'no email') + ').txt';
+  var body = 'Quarantined quote submission (spam filter: ' + reason + ').\n'
+    + 'NOT emailed to marketing@, moshe@, or feishy@. Review here; nothing was deleted.\n\n'
+    + 'Name: ' + (d.name || '') + '\n'
+    + 'Phone: ' + (d.phone || '') + '\n'
+    + 'Email: ' + (d.email || '') + '\n'
+    + 'Company: ' + (d.company || '') + '\n'
+    + 'Project type: ' + (d.project_type || '') + '\n'
+    + 'Build location: ' + (d.build_location || '') + '\n'
+    + 'Source: ' + sourceLabel(d) + '\n'
+    + (d.landing_page ? 'Landing page: ' + d.landing_page + '\n' : '')
+    + (d.utm_source ? 'UTM: ' + utmDetail(d) + '\n' : '')
+    + '\nAbout the project:\n' + (d.message || '') + '\n\nRaw JSON:\n' + JSON.stringify(d) + '\n';
+  folder.createFile(name, body, MimeType.PLAIN_TEXT);
+}
+
 function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
@@ -40,12 +89,19 @@ function doPost(e) {
     }
     var type = d.type || 'lead';
     if (type === 'quote') {
+      var spamReason = isSpamQuote(d);
+      if (spamReason) {
+        quarantine(d, spamReason);
+        return out({ ok: true });
+      }
       var subject = '[Corestone Quote] ' + d.name + (d.email ? ' (' + d.email + ')' : '');
       var body = 'New quote request from corestonedevelopers.com.\n\n'
         + 'Name: ' + d.name + '\n'
         + 'Phone: ' + (d.phone || 'not given') + '\n'
         + 'Email: ' + d.email + '\n'
         + 'Company: ' + (d.company || 'not given') + '\n'
+        + 'Project type: ' + (d.project_type || 'not given') + '\n'
+        + 'Build location: ' + (d.build_location || 'not given') + '\n'
         + 'Source: ' + sourceLabel(d) + '\n'
         + (d.landing_page ? 'Landing page: ' + d.landing_page + '\n' : '')
         + (d.utm_source ? 'UTM: ' + utmDetail(d) + '\n' : '')
