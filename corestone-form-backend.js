@@ -68,12 +68,12 @@ function isSpamQuote(d) {
 
 function appendReviewRow(d, reason) {
   // Fail-soft on purpose: a sheet failure must never break the quarantine
-  // (Drive save + marketing@ notification) or the clean path. Any error
-  // here is swallowed; the form still returns {ok:true}.
+  // (Drive save + marketing@ notification) or the clean path. Returns
+  // 'ok' or 'failed: <error>' so the caller can record the outcome.
   try {
     var ss = SpreadsheetApp.openById(CRM_SHEET_ID);
     var sheet = ss.getSheetByName(CRM_REVIEW_TAB);
-    if (!sheet) return;
+    if (!sheet) return 'failed: FOR REVIEW tab not found';
     var dateAdded = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
     var notes = (d.message || '');
     var extras = [];
@@ -95,10 +95,9 @@ function appendReviewRow(d, reason) {
       false,
       false
     ]);
-    console.log('appendReviewRow: row appended for ' + (d.name || 'unknown'));
+    return 'ok';
   } catch (e) {
-    // deliberately silent for the sender; the error is logged for diagnosis
-    console.log('appendReviewRow failed: ' + (e && e.stack ? e.stack : e));
+    return 'failed: ' + (e && e.stack ? e.stack : e);
   }
 }
 
@@ -119,11 +118,15 @@ function quarantine(d, reason) {
     + (d.landing_page ? 'Landing page: ' + d.landing_page + '\n' : '')
     + (d.utm_source ? 'UTM: ' + utmDetail(d) + '\n' : '')
     + '\nAbout the project:\n' + (d.message || '') + '\n\nRaw JSON:\n' + JSON.stringify(d) + '\n';
-  folder.createFile(name, body, MimeType.PLAIN_TEXT);
+  var file = folder.createFile(name, body, MimeType.PLAIN_TEXT);
   MailApp.sendEmail({ to: QUARANTINE_NOTIFY,
     subject: '[Corestone Quarantine] ' + (d.name || 'unknown') + (d.email ? ' (' + d.email + ')' : ''),
     body: body + '\nFull file saved in Drive folder "' + QUARANTINE_FOLDER + '".\n' });
-  try { appendReviewRow(d, reason); } catch (e) { /* fail-soft; see appendReviewRow */ }
+  // Diagnostic (temporary): record the sheet-append outcome in the Drive
+  // file only. The notification email above is unchanged.
+  var sheetStatus = 'not attempted';
+  try { sheetStatus = appendReviewRow(d, reason); } catch (e) { sheetStatus = 'failed: ' + e; }
+  try { file.setContent(body + 'Sheet append: ' + sheetStatus + '\n'); } catch (e) { /* ignore */ }
 }
 
 function doPost(e) {
