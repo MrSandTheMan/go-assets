@@ -68,12 +68,12 @@ function isSpamQuote(d) {
 
 function appendReviewRow(d, reason) {
   // Fail-soft on purpose: a sheet failure must never break the quarantine
-  // (Drive save + marketing@ notification) or the clean path. Returns
-  // 'ok' or 'failed: <error>' so the caller can record the outcome.
+  // (Drive save + marketing@ notification) or the clean path. Any error
+  // here is swallowed; the form still returns {ok:true}.
   try {
     var ss = SpreadsheetApp.openById(CRM_SHEET_ID);
     var sheet = ss.getSheetByName(CRM_REVIEW_TAB);
-    if (!sheet) return 'failed: FOR REVIEW tab not found';
+    if (!sheet) return;
     var dateAdded = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
     var notes = (d.message || '');
     var extras = [];
@@ -95,20 +95,9 @@ function appendReviewRow(d, reason) {
       false,
       false
     ]);
-    return 'ok';
   } catch (e) {
-    return 'failed: ' + (e && e.stack ? e.stack : e);
+    // deliberately silent; see above
   }
-}
-
-function testSheetAuth() {
-  // Temporary diagnostic: opens the CRM sheet with NO try/catch, so a
-  // missing spreadsheets scope surfaces as an uncaught authorization
-  // error (and the editor shows the "Authorization required" dialog).
-  // Run once from the editor to grant the scope, then remove this function.
-  var ss = SpreadsheetApp.openById(CRM_SHEET_ID);
-  var sheet = ss.getSheetByName(CRM_REVIEW_TAB);
-  Logger.log('testSheetAuth: sheet=' + (sheet ? sheet.getName() : 'NOT FOUND'));
 }
 
 function quarantine(d, reason) {
@@ -132,11 +121,7 @@ function quarantine(d, reason) {
   MailApp.sendEmail({ to: QUARANTINE_NOTIFY,
     subject: '[Corestone Quarantine] ' + (d.name || 'unknown') + (d.email ? ' (' + d.email + ')' : ''),
     body: body + '\nFull file saved in Drive folder "' + QUARANTINE_FOLDER + '".\n' });
-  // Diagnostic (temporary): record the sheet-append outcome in the Drive
-  // file only. The notification email above is unchanged.
-  var sheetStatus = 'not attempted';
-  try { sheetStatus = appendReviewRow(d, reason); } catch (e) { sheetStatus = 'failed: ' + e; }
-  try { file.setContent(body + 'Sheet append: ' + sheetStatus + '\n'); } catch (e) { /* ignore */ }
+  try { appendReviewRow(d, reason); } catch (e) { /* fail-soft; see appendReviewRow */ }
 }
 
 function doPost(e) {
