@@ -18,6 +18,8 @@ var SPAM_WORDS = ['family office', 'partner', 'funding', 'capital'];
 var SPAM_PHONE_DIGITS = '6313150295';
 var QUARANTINE_FOLDER = 'Corestone Spam Review';
 var QUARANTINE_NOTIFY = 'marketing@corestonedevelopers.com'; // quarantine notifications go here only, never to moshe@ or feishy@
+var CRM_SHEET_ID = '1PrHhYgCTqVVZFxwtts7rO4ZnIFC7Jyv4W-3V8wLcRVc';
+var CRM_REVIEW_TAB = 'FOR REVIEW';
 
 function sourceLabel(d) {
   if (d.utm_source) {
@@ -64,6 +66,40 @@ function isSpamQuote(d) {
   return '';
 }
 
+function appendReviewRow(d, reason) {
+  // Fail-soft on purpose: a sheet failure must never break the quarantine
+  // (Drive save + marketing@ notification) or the clean path. Any error
+  // here is swallowed; the form still returns {ok:true}.
+  try {
+    var ss = SpreadsheetApp.openById(CRM_SHEET_ID);
+    var sheet = ss.getSheetByName(CRM_REVIEW_TAB);
+    if (!sheet) return;
+    var dateAdded = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+    var notes = (d.message || '');
+    var extras = [];
+    if (d.project_type) extras.push('Project type: ' + d.project_type);
+    if (d.build_location) extras.push('Build location: ' + d.build_location);
+    if (extras.length) notes += (notes ? '\n' : '') + extras.join(' | ');
+    sheet.appendRow([
+      d.name || '',
+      d.company || '',
+      d.email || '',
+      '',
+      'Website form',
+      'For review',
+      'Site quote form',
+      dateAdded,
+      '',
+      notes,
+      reason,
+      false,
+      false
+    ]);
+  } catch (e) {
+    // deliberately silent; see above
+  }
+}
+
 function quarantine(d, reason) {
   var folders = DriveApp.getFoldersByName(QUARANTINE_FOLDER);
   var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(QUARANTINE_FOLDER);
@@ -85,6 +121,7 @@ function quarantine(d, reason) {
   MailApp.sendEmail({ to: QUARANTINE_NOTIFY,
     subject: '[Corestone Quarantine] ' + (d.name || 'unknown') + (d.email ? ' (' + d.email + ')' : ''),
     body: body + '\nFull file saved in Drive folder "' + QUARANTINE_FOLDER + '".\n' });
+  try { appendReviewRow(d, reason); } catch (e) { /* fail-soft; see appendReviewRow */ }
 }
 
 function doPost(e) {
