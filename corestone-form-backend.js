@@ -4,9 +4,12 @@
 // Deploy as a web app: Execute as Me, Who has access: Anyone.
 // Pages post JSON with Content-Type text/plain.
 //
-// Spam filter (Dec 7, 2026): quote submissions carrying pitch language
-// (family office, partner, funding, capital) or the known spam phone
-// (631) 315-0295 are QUARANTINED, never emailed to the team. They are saved
+// Spam filter (Dec 7, 2026; tightened Dec 8, 2026 after a drafting-services
+// pitch from Ali Ejaz / CADTRI slipped through): quote submissions carrying
+// pitch language (family office, partner, funding, capital, drafting
+// capacity, extra capacity, permit-ready, permit ready, city comment,
+// we specialize in) or the known spam phone (631) 315-0295 are QUARANTINED,
+// never emailed to the team. They are saved
 // as files in a Drive folder ("Corestone Spam Review") for human review, and
 // a notification email goes to marketing@ ONLY (never moshe@ or feishy@),
 // so the team knows something landed. Nothing is deleted, so a real lead
@@ -14,7 +17,7 @@
 // the same response as a clean submit.
 var TOKEN = '08ee3b92e3a5ce90feabef7e339008119a7776c22e424f3d';
 var TO = 'marketing@corestonedevelopers.com, moshe@corestonedevelopers.com, feishy@corestonedevelopers.com';
-var SPAM_WORDS = ['family office', 'partner', 'funding', 'capital'];
+var SPAM_WORDS = ['family office', 'partner', 'funding', 'capital', 'drafting capacity', 'extra capacity', 'permit-ready', 'permit ready', 'city comment', 'we specialize in'];
 var SPAM_PHONE_DIGITS = '6313150295';
 var QUARANTINE_FOLDER = 'Corestone Spam Review';
 var QUARANTINE_NOTIFY = 'marketing@corestonedevelopers.com'; // quarantine notifications go here only, never to moshe@ or feishy@
