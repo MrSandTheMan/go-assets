@@ -95,8 +95,10 @@ function appendReviewRow(d, reason) {
       false,
       false
     ]);
+    console.log('appendReviewRow: row appended for ' + (d.name || 'unknown'));
   } catch (e) {
-    // deliberately silent; see above
+    // deliberately silent for the sender; the error is logged for diagnosis
+    console.log('appendReviewRow failed: ' + (e && e.stack ? e.stack : e));
   }
 }
 
