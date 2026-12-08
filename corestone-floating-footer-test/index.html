@@ -1151,6 +1151,25 @@ document.querySelectorAll('.ss').forEach(function(box){
   .cf-chooser .cf-opt .cf-chev{margin-left:auto;color:#999;display:flex}
   .cf-chooser .cf-opt .cf-chev svg{width:20px;height:20px}
 }
+html.cf-forcebar body{padding-bottom:76px}
+html.cf-forcebar .cf-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;box-shadow:0 -2px 14px rgba(0,0,0,.14);height:64px;align-items:stretch}
+html.cf-forcebar .cf-bar .cf-side{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#1a1a1a;text-decoration:none;font-family:Cinzel,serif;font-size:12px;font-weight:700}
+html.cf-forcebar .cf-bar .cf-side svg{width:22px;height:22px;color:#007a7a}
+html.cf-forcebar .cf-bar .cf-call{flex:0 0 96px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:none;border:0;padding:0;cursor:pointer;font-family:Cinzel,serif}
+html.cf-forcebar .cf-bar .cf-ring{width:60px;height:60px;border-radius:50%;background:#00c4c4;border:3px solid #fff;display:flex;align-items:center;justify-content:center;margin-top:-32px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+html.cf-forcebar .cf-bar .cf-ring svg{width:26px;height:26px;color:#1a1a1a}
+html.cf-forcebar .cf-bar .cf-call .cf-label{font-size:12px;font-weight:700;color:#1a1a1a;margin-top:2px}
+html.cf-forcebar .cf-backdrop.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60}
+html.cf-forcebar .cf-chooser.open{display:block;position:fixed;left:16px;right:16px;bottom:84px;z-index:61;max-width:360px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.3);padding:20px 20px 12px}
+html.cf-forcebar .cf-chooser h3{font-family:Cinzel,serif;font-size:17px;font-weight:700;color:#1a1a1a;text-align:center;margin:0 0 14px}
+html.cf-forcebar .cf-chooser .cf-opt{display:flex;align-items:center;gap:14px;padding:14px 4px;text-decoration:none;border-top:1px solid #e5e5e5}
+html.cf-forcebar .cf-chooser .cf-opt .cf-ic{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+html.cf-forcebar .cf-chooser .cf-opt .cf-ic svg{width:22px;height:22px}
+html.cf-forcebar .cf-chooser .cf-opt b{display:block;font-family:Cinzel,serif;font-size:15px;font-weight:700;color:#1a1a1a}
+html.cf-forcebar .cf-chooser .cf-opt span{display:block;font-family:'Cormorant Garamond',serif;font-size:16px;color:#666}
+html.cf-forcebar .cf-chooser .cf-opt .cf-chev{margin-left:auto;color:#999;display:flex}
+html.cf-forcebar .cf-chooser .cf-opt .cf-chev svg{width:20px;height:20px}
+
 </style>
 <div class="cf-backdrop" id="cfBackdrop"></div>
 <div class="cf-chooser" id="cfChooser" role="dialog" aria-label="How would you like to reach us?">
@@ -1172,6 +1191,11 @@ document.querySelectorAll('.ss').forEach(function(box){
   <a class="cf-side" href="https://corestonedevelopers.com/projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Our Projects</a>
 </nav>
 <div class="cf-testnote" id="cfTestNote">Test page: forms are disabled.</div>
+<script>
+(function(){
+  if(/[?&]forcebar=1/.test(location.search)){document.documentElement.classList.add('cf-forcebar');}
+})();
+</script>
 <script>
 (function(){
   var callBtn=document.getElementById('cfCall');
