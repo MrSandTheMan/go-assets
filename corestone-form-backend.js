@@ -101,6 +101,16 @@ function appendReviewRow(d, reason) {
   }
 }
 
+function testSheetAuth() {
+  // Temporary diagnostic: opens the CRM sheet with NO try/catch, so a
+  // missing spreadsheets scope surfaces as an uncaught authorization
+  // error (and the editor shows the "Authorization required" dialog).
+  // Run once from the editor to grant the scope, then remove this function.
+  var ss = SpreadsheetApp.openById(CRM_SHEET_ID);
+  var sheet = ss.getSheetByName(CRM_REVIEW_TAB);
+  Logger.log('testSheetAuth: sheet=' + (sheet ? sheet.getName() : 'NOT FOUND'));
+}
+
 function quarantine(d, reason) {
   var folders = DriveApp.getFoldersByName(QUARANTINE_FOLDER);
   var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(QUARANTINE_FOLDER);
