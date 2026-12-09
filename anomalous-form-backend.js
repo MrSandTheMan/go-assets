@@ -6,6 +6,38 @@
 var TOKEN = '5b6c23719188da0d5dacbc295763ddae77166a87c022df41';
 var TO = 'team@goanomalous.com';
 
+function sourceLabel(d) {
+  if (d.utm_source) {
+    var s = d.utm_source;
+    if (d.utm_medium) s += ' / ' + d.utm_medium;
+    if (d.utm_campaign) s += ' (' + d.utm_campaign + ')';
+    return s;
+  }
+  if (d.referrer) {
+    var host = '';
+    try { host = d.referrer.split('/')[2] || d.referrer; } catch (e) { host = d.referrer; }
+    if (/google\.|bing\.com|duckduckgo\.com|yahoo\.com|baidu\.com|ecosia\.org/.test(host)) return 'Organic search (' + host + ')';
+    return 'Referral: ' + host;
+  }
+  return 'Direct';
+}
+
+function utmDetail(d) {
+  var parts = [];
+  if (d.utm_source) parts.push('source=' + d.utm_source);
+  if (d.utm_medium) parts.push('medium=' + d.utm_medium);
+  if (d.utm_campaign) parts.push('campaign=' + d.utm_campaign);
+  if (d.utm_term) parts.push('term=' + d.utm_term);
+  if (d.utm_content) parts.push('content=' + d.utm_content);
+  return parts.join(', ');
+}
+
+function sourceBlock(d) {
+  return 'Source: ' + sourceLabel(d) + '\n'
+    + (d.landing_page ? 'Landing page: ' + d.landing_page + '\n' : '')
+    + (d.utm_source ? 'UTM: ' + utmDetail(d) + '\n' : '');
+}
+
 function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
@@ -20,7 +52,8 @@ function doPost(e) {
         + 'Email: ' + d.email + '\n'
         + 'Phone: ' + (d.phone || 'not given') + '\n\n'
         + 'Answers:\n' + JSON.stringify(d.answers || {}, null, 2) + '\n\n'
-        + 'Generated outlines:\n' + (d.outlines || 'not given') + '\n';
+        + 'Generated outlines:\n' + (d.outlines || 'not given') + '\n\n'
+        + sourceBlock(d);
       MailApp.sendEmail({ to: TO, subject: subject, body: body });
       // Send the visitor their 5 outlines, as the page promises.
       if (d.email) {
@@ -39,7 +72,8 @@ function doPost(e) {
         + 'Email: ' + (d.email || 'not given') + '\n'
         + 'Phone: ' + (d.phone || 'not given') + '\n\n'
         + 'Estimates:\n' + JSON.stringify(d.estimates || {}, null, 2) + '\n\n'
-        + 'Answers:\n' + JSON.stringify(d.answers || {}, null, 2) + '\n';
+        + 'Answers:\n' + JSON.stringify(d.answers || {}, null, 2) + '\n\n'
+        + sourceBlock(d);
       MailApp.sendEmail({ to: TO, subject: subject, body: body });
       return out({ ok: true });
     }
@@ -63,7 +97,8 @@ function doPost(e) {
         + 'Email: ' + d.email + '\n'
         + 'Phone: ' + (d.phone || 'not given') + '\n'
         + 'Wants most: ' + (d.want || 'not given') + '\n\n'
-        + 'Message:\n' + (d.message || 'not given') + '\n';
+        + 'Message:\n' + (d.message || 'not given') + '\n\n'
+        + sourceBlock(d);
       MailApp.sendEmail({ to: TO, subject: subject, body: body });
       // Confirm to the visitor; the team confirms the slot by email.
       if (d.email) {
@@ -84,7 +119,8 @@ function doPost(e) {
         + 'Service: ' + (d.service || 'not given') + '\n'
         + 'Rating: ' + d.stars + ' out of 5 stars\n'
         + 'Share permission: ' + (d.share || 'not given') + '\n\n'
-        + 'Review:\n' + (d.review || 'not given') + '\n';
+        + 'Review:\n' + (d.review || 'not given') + '\n\n'
+        + sourceBlock(d);
       MailApp.sendEmail({ to: TO, subject: subject, body: body });
       return out({ ok: true });
     }
