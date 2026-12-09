@@ -162,7 +162,11 @@ function doPost(e) {
       var body = 'New build quiz result from corestonedevelopers.com.\n\n'
         + 'Name: ' + d.name + '\n'
         + 'Email: ' + d.email + '\n'
-        + 'Tier: ' + (d.tier || 'not given') + '\n\n'
+        + 'Tier: ' + (d.tier || 'not given') + '\n'
+        + 'Source: ' + sourceLabel(d) + '\n'
+        + (d.landing_page ? 'Landing page: ' + d.landing_page + '\n' : '')
+        + (d.utm_source ? 'UTM: ' + utmDetail(d) + '\n' : '')
+        + '\n'
         + 'Answers:\n' + JSON.stringify(a, null, 2) + '\n';
       MailApp.sendEmail({ to: TO, subject: subject, body: body });
       return out({ ok: true });
@@ -172,7 +176,10 @@ function doPost(e) {
     var body = 'New lead magnet download from corestonedevelopers.com.\n\n'
       + 'Name: ' + d.name + '\n'
       + 'Email: ' + d.email + '\n'
-      + 'Guide: ' + (d.guide || 'not given') + '\n';
+      + 'Guide: ' + (d.guide || 'not given') + '\n'
+      + 'Source: ' + sourceLabel(d) + '\n'
+      + (d.landing_page ? 'Landing page: ' + d.landing_page + '\n' : '')
+      + (d.utm_source ? 'UTM: ' + utmDetail(d) + '\n' : '');
     MailApp.sendEmail({ to: TO, subject: subject, body: body });
     return out({ ok: true });
   } catch (err) {
