@@ -678,14 +678,21 @@
 
       car.querySelector(".prev").addEventListener("click", function (e) { e.stopPropagation(); go(idx - 1); });
       car.querySelector(".next").addEventListener("click", function (e) { e.stopPropagation(); go(idx + 1); });
-      car.querySelector(".stage").addEventListener("click", function () { lbOpen(images, idx, title); });
+      var suppressClickUntil = 0;
+      car.querySelector(".stage").addEventListener("click", function () {
+        if (Date.now() < suppressClickUntil) return;
+        lbOpen(images, idx, title);
+      });
 
       var touchX = null;
       car.querySelector(".stage").addEventListener("touchstart", function (e) { touchX = e.touches[0].clientX; }, { passive: true });
       car.querySelector(".stage").addEventListener("touchend", function (e) {
         if (touchX === null) return;
         var dx = e.changedTouches[0].clientX - touchX;
-        if (Math.abs(dx) > 42) go(idx + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) > 42) {
+          suppressClickUntil = Date.now() + 350;
+          go(idx + (dx < 0 ? 1 : -1));
+        }
         touchX = null;
       }, { passive: true });
     });
