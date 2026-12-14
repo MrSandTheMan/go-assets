@@ -194,7 +194,8 @@
   .sales-note{text-align:center;color:var(--muted);font-size:13.5px;margin-top:34px}
   @media (max-width:720px){
     .sale{grid-template-columns:44px 1fr;gap:18px;padding:28px 4px}
-    .sale .price{grid-column:2;text-align:left;font-size:30px}
+    .sale > div:last-child{grid-column:2}
+    .sale .price{text-align:left;font-size:30px}
     .sale .side{text-align:left}
     .sale .rank{font-size:32px}
   }
@@ -373,7 +374,7 @@
           <div class="rank">1</div>
           <div>
             <p class="where">Irvington, New York</p>
-            <h3>41 N Broadway</h3>
+            <h3>41 N Broadway #C</h3>
             <p class="detail">Georgian Colonial in Matthiessen Park. 7 beds, 6 full and 2 half baths, 9,280 sq ft. July 2026.</p>
           </div>
           <div>
@@ -386,7 +387,7 @@
           <div>
             <p class="where">Harrison, New York</p>
             <h3>25 Stratford Road</h3>
-            <p class="detail">Colonial in Sterling Ridge. 7 beds, 8 full and 1 half baths, 9,462 sq ft. September 2026.</p>
+            <p class="detail">Colonial in Sterling Ridge. 7 beds, 8 full and 1 half bath, 9,462 sq ft. September 2026.</p>
           </div>
           <div>
             <div class="price">$5,575,000</div>
