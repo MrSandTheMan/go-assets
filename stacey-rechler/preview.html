@@ -168,36 +168,81 @@
 
   /* Selected sales */
   .sales{background:var(--cream)}
-  .sales-list{max-width:960px;margin:0 auto}
+  .sales-list{max-width:1080px;margin:0 auto}
   .sale{
-    display:grid;grid-template-columns:64px 1fr auto;gap:28px;align-items:center;
-    padding:34px 8px;border-top:1px solid var(--line);
-    transition:background .25s;
+    display:grid;grid-template-columns:1.15fr 1fr;gap:52px;align-items:center;
+    padding:52px 0;border-top:1px solid var(--line);
   }
   .sale:last-child{border-bottom:1px solid var(--line)}
-  .sale:hover{background:#fff}
-  .sale .rank{
-    font-family:"Cormorant Garamond",Georgia,serif;
-    font-size:40px;font-weight:600;color:var(--bronze);line-height:1;text-align:center;
-  }
+  .sale .where{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze);font-weight:500;margin-bottom:10px}
   .sale h3{
     font-family:"Cormorant Garamond",Georgia,serif;
-    font-size:30px;font-weight:600;color:var(--navy);line-height:1.15;
+    font-size:38px;font-weight:600;color:var(--navy);line-height:1.12;
   }
-  .sale .where{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze);font-weight:500;margin-bottom:6px}
-  .sale .detail{color:var(--muted);font-size:15.5px;margin-top:7px}
+  .sale .detail{color:var(--muted);font-size:16.5px;margin-top:14px;max-width:440px}
   .sale .price{
     font-family:"Cormorant Garamond",Georgia,serif;
-    font-size:36px;font-weight:600;color:var(--navy);white-space:nowrap;text-align:right;
+    font-size:42px;font-weight:600;color:var(--navy);margin-top:26px;line-height:1;
   }
-  .sale .side{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:right;margin-top:4px}
-  .sales-note{text-align:center;color:var(--muted);font-size:13.5px;margin-top:34px}
-  @media (max-width:720px){
-    .sale{grid-template-columns:44px 1fr;gap:18px;padding:28px 4px}
-    .sale > div:last-child{grid-column:2}
-    .sale .price{text-align:left;font-size:30px}
-    .sale .side{text-align:left}
-    .sale .rank{font-size:32px}
+  .sale .side{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+  .sales-note{text-align:center;color:var(--muted);font-size:13.5px;margin-top:40px}
+
+  /* Carousel */
+  .carousel .stage{
+    position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--navy-deep);cursor:zoom-in;
+  }
+  .carousel .stage img{width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
+  .car-btn{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+    width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+    background:rgba(255,255,255,.92);color:var(--navy);
+    font-size:30px;line-height:1;font-family:Georgia,serif;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .2s,color .2s;
+  }
+  .car-btn:hover{background:var(--bronze);color:#fff}
+  .car-btn.prev{left:16px}
+  .car-btn.next{right:16px}
+  .car-count{
+    position:absolute;right:16px;bottom:14px;z-index:2;
+    background:rgba(7,15,40,.72);color:#fff;font-size:12.5px;letter-spacing:.12em;
+    padding:5px 12px;border-radius:999px;
+  }
+  .car-dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+  .car-dots button{
+    width:8px;height:8px;border-radius:50%;border:none;cursor:pointer;padding:0;
+    background:#d8d0bf;transition:background .2s,transform .2s;
+  }
+  .car-dots button.on{background:var(--bronze);transform:scale(1.3)}
+
+  /* Lightbox */
+  .lightbox{
+    position:fixed;inset:0;z-index:200;display:none;
+    background:rgba(7,15,40,.95);align-items:center;justify-content:center;
+  }
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:92vw;max-height:84vh;object-fit:contain}
+  .lightbox .lb-btn{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.4);
+    background:transparent;color:#fff;font-size:34px;line-height:1;cursor:pointer;
+    font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;
+  }
+  .lightbox .lb-btn:hover{background:rgba(255,255,255,.14)}
+  .lightbox .lb-prev{left:22px}
+  .lightbox .lb-next{right:22px}
+  .lightbox .lb-close{
+    position:absolute;top:20px;right:24px;background:none;border:none;color:#fff;
+    font-size:38px;line-height:1;cursor:pointer;font-family:Georgia,serif;
+  }
+  .lightbox .lb-meta{
+    position:absolute;bottom:26px;left:0;right:0;text-align:center;color:#cfd6ea;
+    font-size:14px;letter-spacing:.14em;text-transform:uppercase;
+  }
+
+  @media (max-width:900px){
+    .sale{grid-template-columns:1fr;gap:30px;padding:44px 0}
+    .sale .detail{max-width:none}
   }
 
   /* Expertise */
@@ -362,6 +407,7 @@
   </section>
 
 
+
   <section class="sales" id="sales">
     <div class="wrap">
       <div class="section-head reveal">
@@ -371,61 +417,91 @@
       </div>
       <div class="sales-list">
         <article class="sale reveal">
-          <div class="rank">1</div>
-          <div>
-            <p class="where">Irvington, New York</p>
+          <div class="carousel" data-title="41 N Broadway #C, Irvington, New York" data-images='["https://mrsandtheman.github.io/stacey-rechler/images/sales/deal1/1.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal1/2.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal1/3.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal1/4.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal1/5.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal1/6.jpg"]'>
+            <div class="stage">
+              <img src="https://mrsandtheman.github.io/stacey-rechler/images/sales/deal1/1.jpg" alt="41 N Broadway #C, Irvington, New York" loading="lazy">
+              <button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button>
+              <button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
+              <span class="car-count">1 / 6</span>
+            </div>
+            <div class="car-dots"></div>
+          </div>
+          <div class="sale-info">
+            <p class="where">No. 1 &middot; Irvington, New York</p>
             <h3>41 N Broadway #C</h3>
             <p class="detail">Georgian Colonial in Matthiessen Park. 7 beds, 6 full and 2 half baths, 9,280 sq ft. July 2026.</p>
-          </div>
-          <div>
             <div class="price">$5,680,700</div>
             <div class="side">Represented the buyer</div>
           </div>
         </article>
         <article class="sale reveal">
-          <div class="rank">2</div>
-          <div>
-            <p class="where">Harrison, New York</p>
+          <div class="carousel" data-title="25 Stratford Road, Harrison, New York" data-images='["https://mrsandtheman.github.io/stacey-rechler/images/sales/deal2/1.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal2/2.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal2/3.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal2/4.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal2/5.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal2/6.jpg"]'>
+            <div class="stage">
+              <img src="https://mrsandtheman.github.io/stacey-rechler/images/sales/deal2/1.jpg" alt="25 Stratford Road, Harrison, New York" loading="lazy">
+              <button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button>
+              <button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
+              <span class="car-count">1 / 6</span>
+            </div>
+            <div class="car-dots"></div>
+          </div>
+          <div class="sale-info">
+            <p class="where">No. 2 &middot; Harrison, New York</p>
             <h3>25 Stratford Road</h3>
             <p class="detail">Colonial in Sterling Ridge. 7 beds, 8 full and 1 half bath, 9,462 sq ft. September 2026.</p>
-          </div>
-          <div>
             <div class="price">$5,575,000</div>
             <div class="side">Represented the buyer</div>
           </div>
         </article>
         <article class="sale reveal">
-          <div class="rank">3</div>
-          <div>
-            <p class="where">Greenwich Village, New York City</p>
+          <div class="carousel" data-title="160 West 12th Street #51, Greenwich Village, New York City" data-images='["https://mrsandtheman.github.io/stacey-rechler/images/sales/deal3/1.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal3/2.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal3/3.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal3/4.jpg"]'>
+            <div class="stage">
+              <img src="https://mrsandtheman.github.io/stacey-rechler/images/sales/deal3/1.jpg" alt="160 West 12th Street #51, Greenwich Village, New York City" loading="lazy">
+              <button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button>
+              <button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
+              <span class="car-count">1 / 4</span>
+            </div>
+            <div class="car-dots"></div>
+          </div>
+          <div class="sale-info">
+            <p class="where">No. 3 &middot; Greenwich Village, New York City</p>
             <h3>160 West 12th Street #51</h3>
             <p class="detail">The Greenwich Lane condominium. 2 beds, 2.5 baths, about 1,565 sq ft. June 2026.</p>
-          </div>
-          <div>
             <div class="price">$4,970,000</div>
             <div class="side">Represented the seller</div>
           </div>
         </article>
         <article class="sale reveal">
-          <div class="rank">4</div>
-          <div>
-            <p class="where">Mamaroneck, New York</p>
+          <div class="carousel" data-title="8-10 Championship Drive, Mamaroneck, New York" data-images='["https://mrsandtheman.github.io/stacey-rechler/images/sales/deal4/1.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal4/2.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal4/3.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal4/4.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal4/5.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal4/6.jpg"]'>
+            <div class="stage">
+              <img src="https://mrsandtheman.github.io/stacey-rechler/images/sales/deal4/1.jpg" alt="8-10 Championship Drive, Mamaroneck, New York" loading="lazy">
+              <button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button>
+              <button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
+              <span class="car-count">1 / 6</span>
+            </div>
+            <div class="car-dots"></div>
+          </div>
+          <div class="sale-info">
+            <p class="where">No. 4 &middot; Mamaroneck, New York</p>
             <h3>8-10 Championship Drive</h3>
             <p class="detail">Brick center-hall Colonial backing Winged Foot&rsquo;s East Course. 6 beds, 5 full and 3 half baths, 9,706 sq ft on 1.6 acres. October 2026.</p>
-          </div>
-          <div>
             <div class="price">$4,200,000</div>
             <div class="side">Represented the seller</div>
           </div>
         </article>
         <article class="sale reveal">
-          <div class="rank">5</div>
-          <div>
-            <p class="where">West Harrison, New York</p>
+          <div class="carousel" data-title="38 Buckout Road, West Harrison, New York" data-images='["https://mrsandtheman.github.io/stacey-rechler/images/sales/deal5/1.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal5/2.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal5/3.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal5/4.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal5/5.jpg", "https://mrsandtheman.github.io/stacey-rechler/images/sales/deal5/6.jpg"]'>
+            <div class="stage">
+              <img src="https://mrsandtheman.github.io/stacey-rechler/images/sales/deal5/1.jpg" alt="38 Buckout Road, West Harrison, New York" loading="lazy">
+              <button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button>
+              <button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
+              <span class="car-count">1 / 6</span>
+            </div>
+            <div class="car-dots"></div>
+          </div>
+          <div class="sale-info">
+            <p class="where">No. 5 &middot; West Harrison, New York</p>
             <h3>38 Buckout Road</h3>
             <p class="detail">Built in 2021. 4 beds, 3 full and 2 half baths, 4,324 sq ft. August 2026.</p>
-          </div>
-          <div>
             <div class="price">$2,850,000</div>
             <div class="side">Represented the buyer</div>
           </div>
@@ -518,6 +594,101 @@
     } else {
       els.forEach(function (el) { el.classList.add("in"); });
     }
+  })();
+</script>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Property photos">
+  <button type="button" class="lb-close" aria-label="Close">&times;</button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">&#8249;</button>
+  <img id="lbImg" src="" alt="">
+  <button type="button" class="lb-btn lb-next" aria-label="Next photo">&#8250;</button>
+  <div class="lb-meta" id="lbMeta"></div>
+</div>
+<script>
+  (function () {
+    var lb = document.getElementById("lightbox");
+    var lbImg = document.getElementById("lbImg");
+    var lbMeta = document.getElementById("lbMeta");
+    var lbState = { images: [], idx: 0, title: "" };
+
+    function preload(src) { var i = new Image(); i.src = src; }
+
+    function lbShow() {
+      lbImg.src = lbState.images[lbState.idx];
+      lbImg.alt = lbState.title;
+      lbMeta.textContent = lbState.title + "  ·  " + (lbState.idx + 1) + " / " + lbState.images.length;
+      preload(lbState.images[(lbState.idx + 1) % lbState.images.length]);
+      preload(lbState.images[(lbState.idx - 1 + lbState.images.length) % lbState.images.length]);
+    }
+    function lbStep(dir) {
+      lbState.idx = (lbState.idx + dir + lbState.images.length) % lbState.images.length;
+      lbShow();
+    }
+    function lbOpen(images, idx, title) {
+      lbState = { images: images, idx: idx, title: title };
+      lbShow();
+      lb.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function lbClose() {
+      lb.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    lb.querySelector(".lb-close").addEventListener("click", lbClose);
+    lb.querySelector(".lb-prev").addEventListener("click", function (e) { e.stopPropagation(); lbStep(-1); });
+    lb.querySelector(".lb-next").addEventListener("click", function (e) { e.stopPropagation(); lbStep(1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) lbClose(); });
+    document.addEventListener("keydown", function (e) {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") lbClose();
+      if (e.key === "ArrowLeft") lbStep(-1);
+      if (e.key === "ArrowRight") lbStep(1);
+    });
+
+    document.querySelectorAll(".carousel").forEach(function (car) {
+      var images = JSON.parse(car.dataset.images);
+      var title = car.dataset.title;
+      var img = car.querySelector(".stage img");
+      var count = car.querySelector(".car-count");
+      var dotsEl = car.querySelector(".car-dots");
+      var idx = 0;
+
+      images.forEach(function (_, i) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.setAttribute("aria-label", "Photo " + (i + 1));
+        if (i === 0) dot.classList.add("on");
+        dot.addEventListener("click", function () { go(i); });
+        dotsEl.appendChild(dot);
+      });
+      var dots = dotsEl.querySelectorAll("button");
+
+      function go(i) {
+        idx = (i + images.length) % images.length;
+        img.style.opacity = "0.35";
+        var next = new Image();
+        next.onload = function () { img.src = images[idx]; img.style.opacity = "1"; };
+        next.onerror = function () { img.src = images[idx]; img.style.opacity = "1"; };
+        next.src = images[idx];
+        count.textContent = (idx + 1) + " / " + images.length;
+        dots.forEach(function (d, j) { d.classList.toggle("on", j === idx); });
+        preload(images[(idx + 1) % images.length]);
+        preload(images[(idx - 1 + images.length) % images.length]);
+      }
+
+      car.querySelector(".prev").addEventListener("click", function (e) { e.stopPropagation(); go(idx - 1); });
+      car.querySelector(".next").addEventListener("click", function (e) { e.stopPropagation(); go(idx + 1); });
+      car.querySelector(".stage").addEventListener("click", function () { lbOpen(images, idx, title); });
+
+      var touchX = null;
+      car.querySelector(".stage").addEventListener("touchstart", function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+      car.querySelector(".stage").addEventListener("touchend", function (e) {
+        if (touchX === null) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 42) go(idx + (dx < 0 ? 1 : -1));
+        touchX = null;
+      }, { passive: true });
+    });
   })();
 </script>
 </body>
